@@ -26,18 +26,13 @@ const ALARMAS = [
   ['Inteligentes', 'Con app, notificaciones en tiempo real y automatización.'],
 ];
 
-const TRABAJOS_FIJOS = [
-  ['Importadora agrícola', 'Sistema de cámaras de seguridad', 'Cúcuta, Norte de Santander'],
-  ['Panadería', 'Sistema de cámaras y alarma', 'Urbanización Manolo Lemus, Cúcuta'],
-  ['Ferretería', 'Sistema de cámaras y alarma', 'Neiva, Huila'],
-  ['Barrio Guaimaral', 'Instalación de cámara PTZ', 'Cúcuta, Norte de Santander'],
-];
-
 export default function Cctv() {
   const [proyectos, setProyectos] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!supabase) return;
+    let active = true;
+    if (!supabase) { setLoading(false); return; }
     supabase
       .from('proyectos')
       .select('id,titulo,descripcion,ubicacion,imagen_url,categoria')
@@ -45,13 +40,20 @@ export default function Cctv() {
       .in('categoria', ['cctv', 'otro'])
       .order('created_at', { ascending: false })
       .limit(12)
-      .then(({ data }) => { if (data) setProyectos(data); });
+      .then(({ data }) => {
+        if (!active) return;
+        setProyectos(data || []);
+        setLoading(false);
+      })
+      .catch(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, []);
 
   return (
     <>
       <section className="page-head">
         <div className="wrap">
+          <p className="eyebrow">SEGURIDAD ELECTRÓNICA Y CONECTIVIDAD</p>
           <h1>Cableado estructurado, cámaras y alarmas</h1>
           <p className="lead">
             Diseñamos, instalamos y configuramos sistemas de videovigilancia y alarma para empresas,
@@ -97,8 +99,11 @@ export default function Cctv() {
 
       <section className="section">
         <div className="wrap">
-          <h2>Trabajos realizados</h2>
-          {proyectos.length > 0 ? (
+          <p className="eyebrow">PORTAFOLIO</p>
+          <h2>Proyectos de seguridad</h2>
+          {loading ? (
+            <p className="admin-muted">Cargando proyectos publicados…</p>
+          ) : proyectos.length > 0 ? (
             <div className="works works-cards">
               {proyectos.map((p) => (
                 <article key={p.id} className="work work-card">
@@ -112,17 +117,12 @@ export default function Cctv() {
               ))}
             </div>
           ) : (
-            <div className="works">
-              {TRABAJOS_FIJOS.map(([n, t, l]) => (
-                <article key={n} className="work">
-                  <h3>{n}</h3>
-                  <p>{t}</p>
-                  <small>{l}</small>
-                </article>
-              ))}
+            <div className="portfolio-empty">
+              <h3>Estamos preparando nuestro portafolio.</h3>
+              <p>Pronto publicaremos aquí instalaciones y proyectos autorizados. Mientras tanto, podemos ayudarte a evaluar tu espacio.</p>
+              <Link to="/contacto">Solicitar asesoría técnica →</Link>
             </div>
           )}
-          <p className="mt">¿Tienes un local o una obra? <Link to="/contacto">Cuéntanos qué necesitas</Link>.</p>
         </div>
       </section>
     </>
