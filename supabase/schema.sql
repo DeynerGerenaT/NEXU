@@ -161,3 +161,16 @@ create policy "auth_gestiona_galeria" on public.galeria
 -- Crea el usuario administrador en:
 -- Supabase > Authentication > Users > Add user (email + password)
 -- Luego usa ese correo/clave para entrar en /admin
+
+
+-- ---------- CONTENIDO EDITABLE DE LA PÁGINA PRINCIPAL ----------
+create table if not exists public.home_content (
+  key text primary key,
+  content jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.home_content enable row level security;
+drop policy if exists "publico_lee_home_content" on public.home_content;
+create policy "publico_lee_home_content" on public.home_content for select to anon, authenticated using (key = 'homepage');
+drop policy if exists "auth_gestiona_home_content" on public.home_content;
+create policy "auth_gestiona_home_content" on public.home_content for all to authenticated using (true) with check (true);
