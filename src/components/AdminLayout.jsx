@@ -5,6 +5,7 @@ import Logo from './Logo.jsx';
 
 const LINKS = [
   { to: '/admin', label: 'Resumen', end: true },
+  { to: '/admin/pagina-principal', label: 'Página principal' },
   { to: '/admin/clientes', label: 'Clientes' },
   { to: '/admin/proyectos', label: 'Proyectos' },
   { to: '/admin/productos', label: 'Productos' },
