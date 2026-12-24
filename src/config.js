@@ -6,7 +6,7 @@ export const BRAND = {
   phoneDisplay: '+57 319 780 3222',
   city: 'Cúcuta, Norte de Santander',
   // Cuando tengas el logo: súbelo a /public (ej. logo.png) y escribe '/logo.png'
-  logoFile: null,
+  logoFile: /favicon.png,
 };
 
 export const waLink = (msg = 'Hola, quiero información sobre los servicios de Nexus.') =>
