@@ -1,9 +1,37 @@
-﻿-- ==========================================
--- NEXUS - SCHEMA COMPLETO (Supabase SQL Editor)
--- Pega todo y ejecuta (Run). Es seguro re-ejecutarlo.
--- ==========================================
+-- NEXUS - esquema inicial y políticas de acceso
+-- Ejecutar una vez desde Supabase > SQL Editor.
+-- Después de crear el usuario en Authentication, agregarlo a public.admin_users
+-- siguiendo docs/SUPABASE_SETUP.md.
 
--- ---------- CONTACTOS (formulario web) ----------
+create extension if not exists pgcrypto;
+
+create table if not exists public.admin_users (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  created_by text
+);
+alter table public.admin_users enable row level security;
+
+drop policy if exists "admin_lee_su_registro" on public.admin_users;
+create policy "admin_lee_su_registro" on public.admin_users
+  for select to authenticated using (user_id = auth.uid());
+
+create or replace function public.is_nexus_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, auth
+as $$
+  select exists (
+    select 1 from public.admin_users where user_id = auth.uid()
+  );
+$$;
+
+revoke all on function public.is_nexus_admin() from public;
+grant execute on function public.is_nexus_admin() to authenticated;
+
+-- CONTACTOS
 create table if not exists public.contactos (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
@@ -14,24 +42,17 @@ create table if not exists public.contactos (
   estado text not null default 'nuevo' check (estado in ('nuevo','atendido','archivado'))
 );
 alter table public.contactos enable row level security;
-
 drop policy if exists "publico_inserta_contactos" on public.contactos;
 create policy "publico_inserta_contactos" on public.contactos
   for insert to anon, authenticated with check (true);
-
 drop policy if exists "auth_lee_contactos" on public.contactos;
-create policy "auth_lee_contactos" on public.contactos
-  for select to authenticated using (true);
-
 drop policy if exists "auth_actualiza_contactos" on public.contactos;
-create policy "auth_actualiza_contactos" on public.contactos
-  for update to authenticated using (true) with check (true);
-
 drop policy if exists "auth_borra_contactos" on public.contactos;
-create policy "auth_borra_contactos" on public.contactos
-  for delete to authenticated using (true);
+drop policy if exists "admin_gestiona_contactos" on public.contactos;
+create policy "admin_gestiona_contactos" on public.contactos
+  for all to authenticated using (public.is_nexus_admin()) with check (public.is_nexus_admin());
 
--- ---------- MODULOS STEAM ----------
+-- MÓDULOS STEAM
 create table if not exists public.modulos (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
@@ -44,16 +65,15 @@ create table if not exists public.modulos (
   publicado boolean not null default false
 );
 alter table public.modulos enable row level security;
-
 drop policy if exists "publico_lee_modulos_publicados" on public.modulos;
 create policy "publico_lee_modulos_publicados" on public.modulos
   for select to anon, authenticated using (publicado = true);
-
 drop policy if exists "auth_gestiona_modulos" on public.modulos;
-create policy "auth_gestiona_modulos" on public.modulos
-  for all to authenticated using (true) with check (true);
+drop policy if exists "admin_gestiona_modulos" on public.modulos;
+create policy "admin_gestiona_modulos" on public.modulos
+  for all to authenticated using (public.is_nexus_admin()) with check (public.is_nexus_admin());
 
--- ---------- CLIENTES ----------
+-- CLIENTES
 create table if not exists public.clientes (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
@@ -66,12 +86,12 @@ create table if not exists public.clientes (
   estado text not null default 'activo' check (estado in ('activo','inactivo'))
 );
 alter table public.clientes enable row level security;
-
 drop policy if exists "auth_gestiona_clientes" on public.clientes;
-create policy "auth_gestiona_clientes" on public.clientes
-  for all to authenticated using (true) with check (true);
+drop policy if exists "admin_gestiona_clientes" on public.clientes;
+create policy "admin_gestiona_clientes" on public.clientes
+  for all to authenticated using (public.is_nexus_admin()) with check (public.is_nexus_admin());
 
--- ---------- PROYECTOS ----------
+-- PROYECTOS
 create table if not exists public.proyectos (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
@@ -86,16 +106,15 @@ create table if not exists public.proyectos (
   fecha date
 );
 alter table public.proyectos enable row level security;
-
 drop policy if exists "publico_lee_proyectos_publicados" on public.proyectos;
 create policy "publico_lee_proyectos_publicados" on public.proyectos
   for select to anon, authenticated using (publicado = true);
-
 drop policy if exists "auth_gestiona_proyectos" on public.proyectos;
-create policy "auth_gestiona_proyectos" on public.proyectos
-  for all to authenticated using (true) with check (true);
+drop policy if exists "admin_gestiona_proyectos" on public.proyectos;
+create policy "admin_gestiona_proyectos" on public.proyectos
+  for all to authenticated using (public.is_nexus_admin()) with check (public.is_nexus_admin());
 
--- ---------- PRODUCTOS / SERVICIOS ----------
+-- PRODUCTOS Y SERVICIOS
 create table if not exists public.productos (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
@@ -108,16 +127,15 @@ create table if not exists public.productos (
   stock int
 );
 alter table public.productos enable row level security;
-
 drop policy if exists "publico_lee_productos_publicados" on public.productos;
 create policy "publico_lee_productos_publicados" on public.productos
   for select to anon, authenticated using (publicado = true);
-
 drop policy if exists "auth_gestiona_productos" on public.productos;
-create policy "auth_gestiona_productos" on public.productos
-  for all to authenticated using (true) with check (true);
+drop policy if exists "admin_gestiona_productos" on public.productos;
+create policy "admin_gestiona_productos" on public.productos
+  for all to authenticated using (public.is_nexus_admin()) with check (public.is_nexus_admin());
 
--- ---------- GALERIA / CONTENIDO DEL SITIO ----------
+-- GALERÍA
 create table if not exists public.galeria (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
@@ -128,36 +146,37 @@ create table if not exists public.galeria (
   publicado boolean not null default true
 );
 alter table public.galeria enable row level security;
-
 drop policy if exists "publico_lee_galeria" on public.galeria;
 create policy "publico_lee_galeria" on public.galeria
   for select to anon, authenticated using (publicado = true);
-
 drop policy if exists "auth_gestiona_galeria" on public.galeria;
-create policy "auth_gestiona_galeria" on public.galeria
-  for all to authenticated using (true) with check (true);
+drop policy if exists "admin_gestiona_galeria" on public.galeria;
+create policy "admin_gestiona_galeria" on public.galeria
+  for all to authenticated using (public.is_nexus_admin()) with check (public.is_nexus_admin());
 
--- ---------- STORAGE (fotos) ----------
--- 1. En Supabase > Storage crea un bucket llamado: media
--- 2. Marca el bucket como PUBLIC (para que la web pueda mostrar las fotos).
--- 3. Luego ejecuta estas politicas:
+-- STORAGE: bucket público para lectura de recursos publicados; escritura solo administradores.
+insert into storage.buckets (id, name, public)
+values ('media', 'media', true)
+on conflict (id) do update set public = true;
 
--- insert into storage.buckets (id, name, public) values ('media','media',true)
--- on conflict (id) do update set public = true;
+drop policy if exists "publico_lee_media" on storage.objects;
+create policy "publico_lee_media" on storage.objects
+  for select to public using (bucket_id = 'media');
 
--- drop policy if exists "publico_lee_media" on storage.objects;
--- create policy "publico_lee_media" on storage.objects
---   for select to public using (bucket_id = 'media');
+drop policy if exists "auth_sube_media" on storage.objects;
+drop policy if exists "auth_borra_media" on storage.objects;
+drop policy if exists "admin_sube_media" on storage.objects;
+create policy "admin_sube_media" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'media' and public.is_nexus_admin());
 
--- drop policy if exists "auth_sube_media" on storage.objects;
--- create policy "auth_sube_media" on storage.objects
---   for insert to authenticated with check (bucket_id = 'media');
+drop policy if exists "admin_actualiza_media" on storage.objects;
+create policy "admin_actualiza_media" on storage.objects
+  for update to authenticated
+  using (bucket_id = 'media' and public.is_nexus_admin())
+  with check (bucket_id = 'media' and public.is_nexus_admin());
 
--- drop policy if exists "auth_borra_media" on storage.objects;
--- create policy "auth_borra_media" on storage.objects
---   for delete to authenticated using (bucket_id = 'media');
-
--- ---------- USUARIO ADMIN ----------
--- Crea el usuario administrador en:
--- Supabase > Authentication > Users > Add user (email + password)
--- Luego usa ese correo/clave para entrar en /admin
+drop policy if exists "admin_borra_media" on storage.objects;
+create policy "admin_borra_media" on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'media' and public.is_nexus_admin());

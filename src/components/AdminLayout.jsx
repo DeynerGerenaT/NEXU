@@ -1,4 +1,5 @@
-﻿import { NavLink, Outlet, Navigate, Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { NavLink, Outlet, Navigate, Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.js';
 import { supabase } from '../lib/supabase.js';
 import Logo from './Logo.jsx';
@@ -15,6 +16,24 @@ const LINKS = [
 
 export default function AdminLayout() {
   const { user, loading, configured } = useAuth();
+  const [adminState, setAdminState] = useState('checking');
+
+  useEffect(() => {
+    let active = true;
+    if (!user || !supabase) {
+      setAdminState('checking');
+      return () => { active = false; };
+    }
+
+    setAdminState('checking');
+    supabase.rpc('is_nexus_admin').then(({ data, error }) => {
+      if (active) setAdminState(!error && data === true ? 'allowed' : 'denied');
+    }).catch(() => {
+      if (active) setAdminState('denied');
+    });
+
+    return () => { active = false; };
+  }, [user?.id, configured]);
 
   if (loading) return <div className="admin-loading">Cargando panel…</div>;
   if (!configured) {
@@ -22,13 +41,25 @@ export default function AdminLayout() {
       <div className="admin-loading">
         <div className="admin-card" style={{maxWidth:520}}>
           <h2>Supabase no está configurado</h2>
-          <p>Agrega <code>VITE_SUPABASE_URL</code> y <code>VITE_SUPABASE_ANON_KEY</code> en tu archivo <code>.env</code> y reinicia el proyecto.</p>
+          <p>Agrega <code>VITE_SUPABASE_URL</code> y <code>VITE_SUPABASE_ANON_KEY</code> en las variables de entorno de Vercel y vuelve a desplegar.</p>
           <Link className="btn btn-primary" to="/">Volver al sitio</Link>
         </div>
       </div>
     );
   }
   if (!user) return <Navigate to="/admin/login" replace />;
+  if (adminState === 'checking') return <div className="admin-loading">Verificando permisos de administrador…</div>;
+  if (adminState !== 'allowed') {
+    return (
+      <div className="admin-loading">
+        <div className="admin-card" style={{maxWidth:520}}>
+          <h2>Acceso administrativo no autorizado</h2>
+          <p>La cuenta inició sesión, pero no tiene rol de administrador en NEXUS. Registra su UUID en <code>public.admin_users</code> después de ejecutar el esquema SQL.</p>
+          <button className="btn btn-primary" onClick={() => supabase.auth.signOut()}>Cerrar sesión</button>
+        </div>
+      </div>
+    );
+  }
 
   async function salir() {
     await supabase.auth.signOut();
