@@ -14,6 +14,7 @@ import Productos from './pages/admin/Productos.jsx';
 import Galeria from './pages/admin/Galeria.jsx';
 import Mensajes from './pages/admin/Mensajes.jsx';
 import Modulos from './pages/admin/Modulos.jsx';
+import Homepage from './pages/admin/Homepage.jsx';
 
 export default function App() {
   return (
@@ -25,10 +26,10 @@ export default function App() {
         <Route path="prototipado" element={<Prototipado />} />
         <Route path="contacto" element={<Contacto />} />
       </Route>
-
       <Route path="/admin/login" element={<Login />} />
       <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<Dashboard />} />
+        <Route path="pagina-principal" element={<Homepage />} />
         <Route path="clientes" element={<Clientes />} />
         <Route path="proyectos" element={<Proyectos />} />
         <Route path="productos" element={<Productos />} />
@@ -36,7 +37,6 @@ export default function App() {
         <Route path="modulos" element={<Modulos />} />
         <Route path="mensajes" element={<Mensajes />} />
       </Route>
-
       <Route path="*" element={<Home />} />
     </Routes>
   );
