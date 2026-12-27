@@ -1,53 +1,44 @@
-# Nexus Web
+# NEXUS Web
 
-Sitio en React (Vite) + Supabase. Incluye:
-- Web pública: Inicio, Cableado y CCTV, STEAM, Prototipado, Contacto.
-- Panel admin (`/admin`): gestión de clientes, proyectos, productos, galería/fotos, módulos STEAM y mensajes de contacto.
+Aplicación React 18 + Vite + Supabase para seguridad electrónica, educación STEAM, prototipado e ingeniería electrónica/IoT.
 
-## 1) Configurar Supabase
-1. Crea un proyecto en https://supabase.com.
-2. En **SQL Editor** pega y ejecuta completo `supabase/schema.sql`.
-3. En **Authentication > Users > Add user** crea tu usuario admin (email + contraseña).
-4. En **Storage** crea un bucket llamado `media` y márcalo como **Public**.
-5. En **Project Settings > API** copia:
-   - Project URL
-   - `anon public` key (NUNCA uses la `service_role` en el front).
-
-## 2) Variables de entorno
-Copia `.env.example` a `.env` y completa:
-
-```env
-VITE_SUPABASE_URL=https://TU-PROYECTO.supabase.co
-VITE_SUPABASE_ANON_KEY=tu-clave-anon-publica
-```
-
-## 3) Ejecutar en local
-Requiere Node.js 18+.
+## Inicio rápido
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-- Sitio: http://localhost:5173
-- Admin: http://localhost:5173/admin/login
+## Funciones
 
-## 4) Despliegue (Vercel)
-1. Sube este proyecto a GitHub.
-2. En Vercel importa el repo (framework Vite).
-3. Agrega las variables `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`.
-4. Deploy.
+- Sitio público: Inicio, Cableado/CCTV, STEAM, Prototipado y Contacto.
+- Panel privado: clientes, proyectos, productos, galería, módulos STEAM y mensajes.
+- Editor de contenido de Inicio en `/admin/pagina-principal`.
+- Imágenes administrables en Supabase Storage, bucket `media`.
+- Acceso administrativo restringido por UUID en `public.admin_users` y políticas RLS.
 
-## Qué se gestiona en el panel
-- **Clientes**: datos de contacto, empresa, notas, estado.
-- **Proyectos**: trabajos/instalaciones, foto, cliente asociado, estado y publicación en web.
-- **Productos/servicios**: catálogo con precio, stock, imagen y publicación.
-- **Galería/Fotos**: subir imágenes al bucket `media` y copiar URL.
-- **Módulos STEAM**: publicar videos/material por nivel.
-- **Mensajes**: mensajes recibidos desde el formulario de contacto.
+## Archivos clave
 
-## Personalización rápida
-- Nombre, WhatsApp, ciudad, logo: `src/config.js`
-- Colores/estilos: `src/styles.css`
-- Textos de páginas: `src/pages/`
-- Logo: coloca el archivo en `public/` y define `logoFile` en `src/config.js`
+- Rutas: `src/App.jsx`
+- Inicio: `src/pages/Home.jsx`
+- Editor de Inicio: `src/pages/admin/Homepage.jsx`
+- Seguridad del panel: `src/components/AdminLayout.jsx`
+- Login: `src/pages/admin/Login.jsx`
+- Estilos: `src/styles.css`
+- Configuración de marca: `src/config.js`
+- Supabase y permisos: `supabase/schema.sql`
+
+## Configuración necesaria
+
+1. Ejecuta el SQL completo de `supabase/schema.sql` en Supabase.
+2. Crea el usuario en Authentication → Users.
+3. Inserta su UUID en `public.admin_users` (instrucciones en `docs/SUPABASE_SETUP.md`).
+4. Configura `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en Vercel.
+
+## Documentación completa
+
+Consulta [docs/CONSOLIDACION.md](docs/CONSOLIDACION.md) para el mapa de carpetas, rutas de cada archivo, inventario de las 48 imágenes y checklist de pruebas.
+
+Consulta [docs/VERCEL_SETUP.md](docs/VERCEL_SETUP.md) para el despliegue.
+
+**No promuevas esta rama a producción hasta que el workflow Build y las pruebas funcionales de Supabase/Vercel hayan terminado correctamente.**

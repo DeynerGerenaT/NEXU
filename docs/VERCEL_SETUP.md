@@ -1,23 +1,20 @@
-# Despliegue NEXUS en Vercel
+# Despliegue de NEXUS en Vercel
 
-El repositorio contiene dos copias del proyecto: una en la raíz y otra dentro de `nexus-web/`. La raíz tiene `package.json`, `vite.config.js`, `vercel.json` y `src/`.
+La aplicación Vite activa está en la raíz del repositorio.
 
-## Configuración recomendada
+En Vercel → Project → Settings → Build and Deployment configura:
 
-En Vercel abre el proyecto > Settings > Build and Deployment:
+- Root Directory: `./`
+- Framework Preset: `Vite`
+- Build Command: `npm run build`
+- Output Directory: `dist`
+- Install Command: `npm ci`
 
-- Root Directory: `./` (raíz del repositorio).
-- Framework Preset: Vite.
-- Build Command: `npm run build`.
-- Output Directory: `dist`.
-- Install Command: `npm install` (o el comando que corresponda al lockfile de la raíz).
+Agrega estas variables en los entornos Production, Preview y Development según corresponda:
 
-Si el proyecto Vercel está configurado con Root Directory `nexus-web`, desplegará la copia anidada y no tomará los cambios realizados en `src/` de la raíz.
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY`
 
-## Antes de cambiar Root Directory
+Después de cambiar variables, vuelve a desplegar. Nunca expongas `service_role` en el navegador.
 
-Comprueba cuál de las dos carpetas corresponde al despliegue actual y qué variables de entorno tiene configuradas. No borres la copia secundaria hasta confirmar que no se utiliza. La recomendación de consolidación es mantener una sola aplicación en la raíz y retirar la copia duplicada en un cambio posterior controlado.
-
-## Variables
-
-Configura `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en Production, Preview y Development según el entorno. No configures la clave `service_role` en variables expuestas al navegador.
+Prueba la rama de integración como Preview antes de promover sus cambios a Production.

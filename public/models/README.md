@@ -1,19 +1,22 @@
 # Modelos 3D de NEXUS
 
-Carpeta reservada para modelos 3D estáticos versionados con el sitio.
+Esta carpeta se reserva para modelos 3D estáticos que deban versionarse junto al sitio.
 
 Formatos previstos:
-- `.glb`: recomendado para web porque puede empaquetar geometría, materiales y texturas.
-- `.gltf`: puede depender de archivos de texturas externos.
-- `.stl`: geometría para impresión 3D; normalmente no incluye materiales.
+- `.glb` (recomendado para visor web; empaqueta geometría, materiales y texturas).
+- `.gltf` (puede requerir archivos de texturas adicionales).
+- `.stl` (geometría para impresión 3D; normalmente no contiene materiales).
 
-Ejemplo:
+Ejemplo de organización:
 
 ```
-public/models/prototipos/carcasa-sensor.glb
-public/models/prototipos/soporte-camara.stl
+public/
+  models/
+    prototipos/
+      carcasa-sensor.glb
+      soporte-camara.stl
 ```
 
-Desde React, un archivo se referencia como `/models/prototipos/carcasa-sensor.glb`.
+En React, un archivo público se referencia como `/models/prototipos/carcasa-sensor.glb`.
 
-**Estado actual:** el panel todavía no implementa carga ni visor 3D. Para administrarlo desde la plataforma habrá que crear el formulario, validar extensión y tamaño, almacenar metadatos y añadir un visor GLB/GLTF (por ejemplo, con Three.js).
+**Estado actual:** el panel administrativo todavía no incluye carga ni visor de modelos 3D. No basta con copiar un archivo aquí para que aparezca automáticamente en el catálogo. La siguiente implementación debe añadir un bucket de Supabase Storage, metadatos del modelo, validación de formatos/tamaño y un visor 3D (por ejemplo, con Three.js).
