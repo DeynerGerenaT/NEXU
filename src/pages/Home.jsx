@@ -14,6 +14,12 @@ const DEFAULT_CONTENT = {
   ],
 };
 
+const DIFFERENTIATORS = [
+  ['Diseño a la medida', 'Cada instalación parte de las necesidades del espacio y del nivel de protección requerido.'],
+  ['Instalación y puesta en marcha', 'Configuración, pruebas de funcionamiento y orientación básica para el usuario.'],
+  ['Acompañamiento técnico', 'Soporte y mantenimiento según el alcance y las condiciones de cada proyecto.'],
+];
+
 export default function Home() {
   const [content, setContent] = useState(DEFAULT_CONTENT);
 
