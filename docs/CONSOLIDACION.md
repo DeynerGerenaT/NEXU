@@ -197,3 +197,25 @@ GitHub Actions ejecuta `npm ci` y `npm run build`. Además, antes de promover a 
 - Vercel Preview con la carpeta raíz como directorio de despliegue.
 
 No se ha añadido un visor 3D ni administración de modelos 3D en esta integración; `public/models/` queda documentada como carpeta reservada.
+
+
+## Directorio de compilación que ya está versionado
+
+En el `main` de origen también existe una carpeta `dist/` versionada. Es salida generada, no código fuente. Su contenido actual es:
+
+```text
+dist/
+├── assets/
+│   ├── Colaboración STEM en el laboratorio NEXUS.png
+│   ├── Instalación profesional de seguridad NexUS.png
+│   ├── Laboratorio NEXUS de monitoreo inteligente.png
+│   ├── Laboratorio tecnológico de robótica azul (1).png
+│   ├── index-4Z3qSEPV.js
+│   └── index-5oeKfyGv.css
+├── favicon.svg
+└── index.html
+```
+
+Los nombres hash de JavaScript y CSS pueden cambiar cada vez que se compila. No los edites ni los uses como fuente de desarrollo. La compilación CI genera una salida nueva en `dist/`.
+
+El archivo `.gitignore` contiene actualmente `node_modules`, `dist`, `.env` y `.env.local`; aunque `dist/` está ignorado para nuevas adiciones, sus archivos existentes siguen versionados hasta que se retiren expresamente en una limpieza separada.
