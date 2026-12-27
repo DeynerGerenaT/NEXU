@@ -6,7 +6,7 @@ import { supabase } from '../lib/supabase.js';
 const DEFAULT_CONTENT = {
   heroTitle: 'Ingeniería electrónica para proteger, enseñar e innovar.',
   heroText: 'En NEXUS integramos seguridad electrónica, educación STEAM e ingeniería electrónica e IoT para empresas, industria y proyectos a la medida.',
-  heroImage: '/images/home/banner-principal.png',
+  heroImage: '.../images/home/banner-principal.png',
   services: [
     { to: '/cableado-cctv', title: 'Seguridad electrónica', text: 'Diseño e instalación de videovigilancia, alarmas, control de acceso, detección de incendios y cableado estructurado.', cta: 'Conocer seguridad electrónica', image: '/images/cctv/instalacion-profesional', alt: 'Soluciones integrales de seguridad electrónica' },
     { to: '/steam', title: 'Educación STEAM', text: 'Kits y módulos de robótica, programación e IoT, además de capacitación para docentes.', cta: 'Conocer STEAM', image: '/images/steam/colaboracion-stem', alt: 'Robótica y aprendizaje práctico STEAM' },
