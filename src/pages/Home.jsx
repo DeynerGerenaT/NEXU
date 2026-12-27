@@ -8,9 +8,9 @@ const DEFAULT_CONTENT = {
   heroText: 'En NEXUS integramos seguridad electrónica, educación STEAM e ingeniería electrónica e IoT para empresas, industria y proyectos a la medida.',
   heroImage: '/images/home/banner-principal-nexus.png',
   services: [
-    { to: '/cableado-cctv', title: 'Seguridad electrónica', text: 'Diseño e instalación de videovigilancia, alarmas, control de acceso, detección de incendios y cableado estructurado.', cta: 'Conocer seguridad electrónica', image: '/images/home/cableado-cctv', alt: 'Soluciones integrales de seguridad electrónica' },
-    { to: '/steam', title: 'Educación STEAM', text: 'Kits y módulos de robótica, programación e IoT, además de capacitación para docentes.', cta: 'Conocer STEAM', image: '/images/home/steam', alt: 'Robótica y aprendizaje práctico STEAM' },
-    { to: '/prototipado', title: 'Diseño y desarrollo electrónico', text: 'Prototipos, sistemas embebidos, sensores IoT industriales y soluciones de monitoreo para empresas y operaciones técnicas.', cta: 'Conocer desarrollo electrónico', image: '/images/home/prototipado', alt: 'Diseño y desarrollo de prototipos electrónicos' },
+    { to: '/cableado-cctv', title: 'Seguridad electrónica', text: 'Diseño e instalación de videovigilancia, alarmas, control de acceso, detección de incendios y cableado estructurado.', cta: 'Conocer seguridad electrónica', image: '/images/home/cableado-cctv.png', alt: 'Soluciones integrales de seguridad electrónica' },
+    { to: '/steam', title: 'Educación STEAM', text: 'Kits y módulos de robótica, programación e IoT, además de capacitación para docentes.', cta: 'Conocer STEAM', image: '/images/home/steam.png', alt: 'Robótica y aprendizaje práctico STEAM' },
+    { to: '/prototipado', title: 'Diseño y desarrollo electrónico', text: 'Prototipos, sistemas embebidos, sensores IoT industriales y soluciones de monitoreo para empresas y operaciones técnicas.', cta: 'Conocer desarrollo electrónico', image: '/images/home/prototipado.png', alt: 'Diseño y desarrollo de prototipos electrónicos' },
   ],
 };
 
