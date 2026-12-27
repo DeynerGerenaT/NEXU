@@ -8,9 +8,9 @@ const DEFAULT_CONTENT = {
   heroText: 'En NEXUS integramos seguridad electrónica, educación STEAM e ingeniería electrónica e IoT para empresas, industria y proyectos a la medida.',
   heroImage: '/images/home/banner-principal-nexus.png',
   services: [
-    { to: '/images/home/cableado-cctv', title: 'Seguridad electrónica', text: 'Diseño e instalación de videovigilancia, alarmas, control de acceso, detección de incendios y cableado estructurado.', cta: 'Conocer seguridad electrónica', image: '', alt: 'Soluciones integrales de seguridad electrónica' },
-    { to: '/images/home/steam', title: 'Educación STEAM', text: 'Kits y módulos de robótica, programación e IoT, además de capacitación para docentes.', cta: 'Conocer STEAM', image: '', alt: 'Robótica y aprendizaje práctico STEAM' },
-    { to: '/images/home/prototipado', title: 'Diseño y desarrollo electrónico', text: 'Prototipos, sistemas embebidos, sensores IoT industriales y soluciones de monitoreo para empresas y operaciones técnicas.', cta: 'Conocer desarrollo electrónico', image: '', alt: 'Diseño y desarrollo de prototipos electrónicos' },
+    { to: '/images/home/cableado-cctv.png', title: 'Seguridad electrónica', text: 'Diseño e instalación de videovigilancia, alarmas, control de acceso, detección de incendios y cableado estructurado.', cta: 'Conocer seguridad electrónica', image: '', alt: 'Soluciones integrales de seguridad electrónica' },
+    { to: '/images/home/steam.png', title: 'Educación STEAM', text: 'Kits y módulos de robótica, programación e IoT, además de capacitación para docentes.', cta: 'Conocer STEAM', image: '', alt: 'Robótica y aprendizaje práctico STEAM' },
+    { to: '/images/home/prototipado.png', title: 'Diseño y desarrollo electrónico', text: 'Prototipos, sistemas embebidos, sensores IoT industriales y soluciones de monitoreo para empresas y operaciones técnicas.', cta: 'Conocer desarrollo electrónico', image: '', alt: 'Diseño y desarrollo de prototipos electrónicos' },
   ],
 };
 
