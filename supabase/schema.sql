@@ -61,6 +61,7 @@ create table if not exists public.modulos (
   descripcion text,
   video_url text,
   material_url text,
+  imagen_url text,
   orden int not null default 0,
   publicado boolean not null default false
 );
@@ -121,6 +122,7 @@ create table if not exists public.productos (
   nombre text not null,
   descripcion text,
   categoria text not null default 'general',
+  seccion text not null default 'general' check (seccion in ('general','cctv','steam','prototipado')),
   precio numeric(12,2),
   imagen_url text,
   publicado boolean not null default false,
@@ -134,6 +136,10 @@ drop policy if exists "auth_gestiona_productos" on public.productos;
 drop policy if exists "admin_gestiona_productos" on public.productos;
 create policy "admin_gestiona_productos" on public.productos
   for all to authenticated using (public.is_nexus_admin()) with check (public.is_nexus_admin());
+
+-- Compatibilidad con instalaciones existentes: agregar campos nuevos sin borrar registros.
+alter table public.productos add column if not exists seccion text not null default 'general';
+alter table public.modulos add column if not exists imagen_url text;
 
 -- GALERÍA
 create table if not exists public.galeria (
