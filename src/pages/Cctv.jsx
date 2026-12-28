@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { waLink } from '../config.js';
 import { supabase } from '../lib/supabase.js';
+import PublicProducts from '../components/PublicProducts.jsx';
+import PublicGallery from '../components/PublicGallery.jsx';
 
 const INCLUYE = [
   'Diseño del sistema a la medida',
@@ -37,7 +39,7 @@ export default function Cctv() {
       .from('proyectos')
       .select('id,titulo,descripcion,ubicacion,imagen_url,categoria')
       .eq('publicado', true)
-      .in('categoria', ['cctv', 'otro'])
+      .eq('categoria', 'cctv')
       .order('created_at', { ascending: false })
       .limit(12)
       .then(({ data }) => {
@@ -125,6 +127,8 @@ export default function Cctv() {
           )}
         </div>
       </section>
+      <PublicProducts seccion="cctv" titulo="Equipos y soluciones de seguridad" />
+      <PublicGallery categoria="cctv" titulo="Galería de instalaciones de seguridad" />
     </>
   );
 }
