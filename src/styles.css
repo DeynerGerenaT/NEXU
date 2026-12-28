@@ -336,3 +336,24 @@ ul, ol { padding: 0; margin: 0; list-style: none; }
   .home-cta { align-items: flex-start; flex-direction: column; }
   .home-cta .actions { margin-top: .25rem; }
 }
+
+/* Contenido administrable: tarjetas públicas, módulos y cuenta */
+.content-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(245px,1fr)); gap:1.25rem; margin-top:1.25rem; }
+.content-card { overflow:hidden; border:1px solid rgba(34,195,230,.18); border-radius:14px; background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,246,251,.94)); box-shadow:0 12px 30px rgba(11,29,51,.08); transition:transform .18s ease,box-shadow .18s ease; }
+.content-card:hover { transform:translateY(-3px); box-shadow:0 18px 38px rgba(11,29,51,.13); }
+.content-card > img { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; }
+.content-card-body { padding:1.1rem 1.2rem 1.3rem; }
+.content-card-body h3 { color:var(--navy); margin-bottom:.5rem; }
+.content-card-body p { color:var(--slate); }
+.content-card-body .btn { margin-top:.35rem; }
+.module-image { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:8px; margin-bottom:.75rem; }
+.module { min-width:0; padding:1rem; border:1px solid var(--line); border-radius:12px; background:#fff; box-shadow:0 8px 22px rgba(11,29,51,.06); }
+.success-message { color:#17663c; background:#e6f5ec; border:1px solid #bce4cb; border-radius:8px; padding:.7rem .9rem; margin:0; }
+.login-switch { margin-top:1rem; color:var(--slate); }
+.login-switch .link-btn { font-size:inherit; }
+@media (max-width:760px) {
+ .admin-shell { grid-template-columns:1fr; }
+ .admin-side { position:relative; height:auto; }
+ .admin-nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .admin-main { padding:1rem; }
+}
