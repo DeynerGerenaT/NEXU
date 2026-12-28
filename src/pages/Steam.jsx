@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase.js';
 import { waLink } from '../config.js';
+import PublicProjects from '../components/PublicProjects.jsx';
+import PublicGallery from '../components/PublicGallery.jsx';
 
 const NIVELES = [
   {
@@ -44,8 +46,9 @@ function Modulos({ nivel }) {
     if (!supabase) { setItems([]); return; }
     supabase
       .from('modulos')
-      .select('id,titulo,descripcion,video_url,material_url')
+      .select('id,titulo,descripcion,video_url,material_url,imagen_url')
       .eq('nivel', nivel)
+      .eq('publicado', true)
       .order('orden', { ascending: true })
       .then(({ data }) => { if (vivo) setItems(data || []); });
     return () => { vivo = false; };
@@ -66,6 +69,7 @@ function Modulos({ nivel }) {
         const embed = toEmbed(m.video_url);
         return (
           <article key={m.id} className="module">
+            {m.imagen_url && <img className="module-image" src={m.imagen_url} alt={m.titulo} loading="lazy" />}
             {embed ? (
               <iframe src={embed} title={m.titulo} loading="lazy" allowFullScreen />
             ) : m.video_url ? (
@@ -92,7 +96,7 @@ export default function Steam() {
           <h1>Aprender robótica, programación e IoT haciendo</h1>
           <p className="lead">
             Módulos prácticos de ciencia, tecnología, ingeniería, arte y matemáticas, diseñados por
-            nivel educativo. Los módulos están en diseño y se irán publicando aquí con video y material.
+            nivel educativo. Cada módulo publicado aparece aquí con su fotografía, video y material de apoyo.
           </p>
         </div>
       </section>
@@ -125,6 +129,8 @@ export default function Steam() {
           </div>
         </div>
       </section>
+      <PublicProjects categoria="steam" titulo="Proyectos STEAM realizados" />
+      <PublicGallery categoria="steam" titulo="Galería de experiencias STEAM" />
     </>
   );
 }
