@@ -8,26 +8,26 @@ const NIVELES = [
   {
     id: 'jardin',
     nombre: 'Jardines',
-    enfoque: 'Descubrir jugando: luces, sonidos y sensores simples que despiertan la curiosidad y la lógica por secuencias.',
-    ejemplos: ['Juegos de secuencias sin pantalla', 'Circuitos simples con luz y sonido'],
+    enfoque: 'Experiencias STEAM para educación inicial que desarrollan curiosidad, observación, pensamiento lógico y creatividad mediante exploración sensorial y retos guiados.',
+    ejemplos: ['Juegos de secuencias sin pantalla para reconocer patrones.', 'Circuitos simples con luz y sonido para explorar causa y efecto.', 'Construcción de figuras y mecanismos con materiales didácticos.', 'Retos de clasificación, formas y movimiento en equipo.'],
   },
   {
     id: 'colegio',
     nombre: 'Colegios',
-    enfoque: 'Primeros robots y programación por bloques con micro:bit, conectando ciencias con creación.',
-    ejemplos: ['Robot interactivo con sensor ultrasónico', 'Alarmas y semáforos programables'],
+    enfoque: 'Proyectos para primaria que introducen robótica educativa, programación por bloques, sensores y pensamiento computacional mediante retos prácticos.',
+    ejemplos: ['Robot móvil con sensor ultrasónico para explorar obstáculos.', 'Semáforo programable para aprender secuencias y lógica.', 'Alarma inteligente para el aula con sensores.', 'Estación meteorológica escolar para medir temperatura y humedad.'],
   },
   {
     id: 'bachillerato',
     nombre: 'Bachilleratos',
-    enfoque: 'Proyectos que resuelven un problema del entorno con ESP32, Python, IoT e impresión 3D.',
-    ejemplos: ['Audiolector con ESP32 para el aula', 'Estación de monitoreo ambiental'],
+    enfoque: 'Retos interdisciplinarios para secundaria y media que integran electrónica, programación, diseño, análisis de datos e Internet de las Cosas.',
+    ejemplos: ['Audiolector con ESP32 para apoyar la accesibilidad.', 'Estación de monitoreo ambiental con sensores y datos.', 'Sistema de riego automatizado con medición de humedad.', 'Prototipo de domótica para controlar iluminación y energía.'],
   },
   {
     id: 'universidad',
     nombre: 'Universidades',
-    enfoque: 'Sistemas embebidos, Raspberry Pi, diseño de PCB, protocolos IoT y prototipado.',
-    ejemplos: ['Control con Raspberry Pi e interfaz en Python', 'Diseño de una placa propia'],
+    enfoque: 'Profundización en ingeniería aplicada: sistemas embebidos, firmware, redes de sensores, diseño electrónico y validación de prototipos.',
+    ejemplos: ['Control con Raspberry Pi e interfaz en Python.', 'Diseño y validación de una placa electrónica propia.', 'Red de sensores IoT para monitoreo remoto.', 'Prototipo de automatización con análisis de datos.'],
   },
 ];
 
@@ -99,15 +99,14 @@ export default function Steam() {
         <div className="wrap">
           <h1>Aprender robótica, programación e IoT haciendo</h1>
           <p className="lead">
-            Módulos prácticos de ciencia, tecnología, ingeniería, arte y matemáticas, diseñados por
-            nivel educativo. Cada módulo publicado aparece aquí con su fotografía, video y material de apoyo.
+            Programas de robótica educativa, programación, electrónica e Internet de las Cosas (IoT) para jardines infantiles, colegios y universidades. Cada nivel integra retos prácticos, módulos publicados y recursos de aprendizaje.
           </p>
         </div>
       </section>
 
       <section className="section">
         <div className="wrap">
-          <h2>Elige el nivel</h2>
+          <p className="eyebrow">RUTAS DE APRENDIZAJE POR NIVEL</p><h2>Programas STEAM para jardines, colegios y universidades</h2><p className="section-intro">Selecciona el nivel educativo para conocer el enfoque pedagógico, ideas de proyectos y módulos prácticos. Adaptamos las experiencias a los objetivos y recursos de cada institución.</p>
           <div role="tablist" aria-label="Nivel educativo" className="tabs">
             {NIVELES.map((n) => (
               <button
