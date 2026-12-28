@@ -66,7 +66,7 @@ export default function Galeria() {
       <div className="admin-page-head">
         <div>
           <h1>Galería / Fotos</h1>
-          <p className="admin-muted">Sube fotos para usar en la web (proyectos, trabajos, productos, etc.).</p>
+          <p className="admin-muted">Sube fotografías para las páginas. Selecciona la categoría exacta para que aparezcan en su sección correspondiente.</p>
         </div>
       </div>
       {msg && <p className="error">{msg}</p>}
@@ -83,9 +83,11 @@ export default function Galeria() {
           <label>Categoría
             <select value={form.categoria} onChange={(e) => setForm({ ...form, categoria: e.target.value })}>
               <option value="general">General</option>
-              <option value="cctv">CCTV</option>
+              <option value="cctv">CCTV - instalaciones</option>
+              <option value="cctv-camaras">CCTV - tipos de cámara</option>
               <option value="steam">STEAM</option>
-              <option value="prototipado">Prototipado</option>
+              <option value="prototipado">Prototipado - galería</option>
+              <option value="prototipado-capacidades">Prototipado - capacidades</option>
               <option value="producto">Producto</option>
             </select>
           </label>
