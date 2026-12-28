@@ -58,7 +58,7 @@ export default function Cctv() {
   <section className="section section-alt"><div className="wrap"><h2>Grabadores, cercado eléctrico y materiales</h2>
    <p className="section-intro">Componentes para completar una solución de seguridad electrónica integrada.</p><ImageCards items={EQUIPOS}/>
   </div></section>
-  <section className="section"><div className="wrap"><p className="eyebrow">PORTAFOLIO</p><h2>Proyectos de seguridad</h2>
+  <section className="section"><div className="wrap">
    <PublicProjects categoria="cctv" titulo="Instalaciones y proyectos de seguridad"/>
   </div></section>
   <PublicProducts seccion="cctv" titulo="Equipos y soluciones de seguridad"/>
