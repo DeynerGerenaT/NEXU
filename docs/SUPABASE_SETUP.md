@@ -45,3 +45,18 @@ No guardes correos ni contraseñas en esta tabla. La autorización se relaciona 
 ## 5. Modelos 3D
 
 El bucket `media` puede almacenar archivos, pero el panel actual todavía no implementa un formulario ni visor 3D. Para ello se debe agregar validación de formato y tamaño, metadatos y un visor compatible con GLB/GLTF. El almacenamiento por sí solo no activa esa función.
+
+
+## Actualización de contenido dinámico (diciembre de 2026)
+
+Después de desplegar la versión que incorpora catálogo por sección y fotografías para módulos STEAM, ejecuta una sola vez en Supabase SQL Editor:
+
+`supabase/migrations/20261227_content_sections.sql`
+
+La migración es idempotente: agrega `productos.seccion` y `modulos.imagen_url` si no existen, y crea índices de consulta. No elimina ni modifica los registros existentes.
+
+En Administración → Productos, asigna cada producto a la página correspondiente (CCTV, STEAM o Prototipado). La opción «General» no lo publica en ninguna de esas páginas.
+
+En Administración → Galería / Fotos, selecciona CCTV, STEAM o Prototipado para que la fotografía se muestre en la galería pública de esa sección.
+
+Los proyectos con categoría «Otro» se conservan en administración, pero no se publican automáticamente en ninguna página.
