@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
 
-const EMPTY = { nombre: '', descripcion: '', categoria: 'general', precio: '', imagen_url: '', publicado: false, stock: '' };
+const EMPTY = { nombre: '', descripcion: '', categoria: 'general', seccion: 'general', precio: '', imagen_url: '', publicado: false, stock: '' };
 
 async function uploadImage(file) {
   const ext = file.name.split('.').pop() || 'jpg';
@@ -76,8 +76,16 @@ export default function Productos() {
             <label>Nombre *
               <input value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} required />
             </label>
-            <label>Categoría
-              <input value={form.categoria || ''} onChange={(e) => setForm({ ...form, categoria: e.target.value })} placeholder="Ej: cámaras, alarmas, kits..." />
+            <label>Tipo de producto
+              <input value={form.categoria || ''} onChange={(e) => setForm({ ...form, categoria: e.target.value })} placeholder="Ej: cámara, alarma, kit IoT..." />
+            </label>
+            <label>Mostrar en la página
+              <select value={form.seccion || 'general'} onChange={(e) => setForm({ ...form, seccion: e.target.value })}>
+                <option value="general">No asignar a una página</option>
+                <option value="cctv">Cableado y CCTV</option>
+                <option value="steam">STEAM</option>
+                <option value="prototipado">Prototipado</option>
+              </select>
             </label>
             <label>Precio (COP)
               <input type="number" min="0" step="0.01" value={form.precio} onChange={(e) => setForm({ ...form, precio: e.target.value })} />
@@ -108,7 +116,7 @@ export default function Productos() {
       <div className="admin-card mt">
         <div className="table-wrap">
           <table className="admin-table">
-            <thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Web</th><th></th></tr></thead>
+            <thead><tr><th>Producto</th><th>Tipo</th><th>Sección</th><th>Precio</th><th>Stock</th><th>Web</th><th></th></tr></thead>
             <tbody>
               {items.map((p) => (
                 <tr key={p.id}>
@@ -119,6 +127,7 @@ export default function Productos() {
                     </div>
                   </td>
                   <td>{p.categoria || '—'}</td>
+                  <td>{p.seccion || 'general'}</td>
                   <td>{p.precio != null ? `$${Number(p.precio).toLocaleString('es-CO')}` : '—'}</td>
                   <td>{p.stock ?? '—'}</td>
                   <td>{p.publicado ? 'Sí' : 'No'}</td>
@@ -128,7 +137,7 @@ export default function Productos() {
                   </td>
                 </tr>
               ))}
-              {items.length === 0 && <tr><td colSpan="6" className="admin-muted">No hay productos todavía.</td></tr>}
+              {items.length === 0 && <tr><td colSpan="7" className="admin-muted">No hay productos todavía.</td></tr>}
             </tbody>
           </table>
         </div>
