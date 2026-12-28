@@ -60,3 +60,15 @@ En Administración → Productos, asigna cada producto a la página correspondie
 En Administración → Galería / Fotos, selecciona CCTV, STEAM o Prototipado para que la fotografía se muestre en la galería pública de esa sección.
 
 Los proyectos con categoría «Otro» se conservan en administración, pero no se publican automáticamente en ninguna página.
+
+
+## Publicación de tarjetas con fotografías
+
+En Administración → Galería / Fotos:
+- Para las tarjetas de capacidades de Prototipado, selecciona **Prototipado - capacidades**.
+- Para las tarjetas de tipos de cámara, selecciona **CCTV - tipos de cámara**.
+- Para fotografías generales de instalaciones, selecciona **CCTV - instalaciones**, **STEAM** o **Prototipado - galería**.
+
+En Administración → Módulos STEAM, selecciona el nivel, escribe título y descripción, carga la fotografía y marca **Publicado en la web**. Los módulos aparecen como tarjetas en la pestaña del nivel elegido.
+
+En Administración → Proyectos, carga la fotografía, elige CCTV, STEAM o Prototipado y marca **Publicado en la web**. La tarjeta aparece únicamente en el portafolio de esa categoría. La categoría Otro no se publica automáticamente.
