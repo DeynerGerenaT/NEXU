@@ -68,16 +68,20 @@ function Modulos({ nivel }) {
       {items.map((m) => {
         const embed = toEmbed(m.video_url);
         return (
-          <article key={m.id} className="module">
+          <article key={m.id} className="content-card steam-module-card">
             {m.imagen_url && <img className="module-image" src={m.imagen_url} alt={m.titulo} loading="lazy" />}
             {embed ? (
               <iframe src={embed} title={m.titulo} loading="lazy" allowFullScreen />
             ) : m.video_url ? (
               <a className="btn btn-ghost" href={m.video_url} target="_blank" rel="noreferrer">Ver video</a>
             ) : null}
-            <h4>{m.titulo}</h4>
-            {m.descripcion && <p>{m.descripcion}</p>}
-            {m.material_url && <a href={m.material_url} target="_blank" rel="noreferrer">Descargar material</a>}
+            <div className="content-card-body"><h3>{m.titulo}</h3>
+              {m.descripcion && <p className="card-description">{m.descripcion}</p>}
+              {(m.video_url || m.material_url) && <details className="card-more"><summary>Ver recursos del módulo</summary>
+                {m.video_url && !embed && <a href={m.video_url} target="_blank" rel="noreferrer">Abrir video</a>}
+                {m.material_url && <a href={m.material_url} target="_blank" rel="noreferrer">Descargar material</a>}
+              </details>}
+            </div>
           </article>
         );
       })}
